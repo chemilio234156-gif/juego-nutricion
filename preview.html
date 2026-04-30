@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriGame App</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background:#f5f6fa;
+    display:flex;
+    justify-content:center;
+}
+
+/* CONTENEDOR APP */
+.app{
+    width:100%;
+    max-width:400px;
+    min-height:100vh;
+    background:white;
+    box-shadow:0 0 20px rgba(0,0,0,0.1);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+/* HEADER */
+.header{
+    background:#4CAF50;
+    color:white;
+    padding:15px;
+    font-size:20px;
+}
+
+/* CONTENIDO */
+.content{
+    padding:20px;
+}
+
+/* TARJETA */
+.card{
+    background:#ffffff;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* BOTONES */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    background:#4CAF50;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{
+    background:#43a047;
+}
+
+/* PROGRESO */
+.progress-container{
+    background:#ddd;
+    border-radius:10px;
+    height:10px;
+    margin-bottom:15px;
+}
+.progress{
+    height:10px;
+    width:0%;
+    background:#4CAF50;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+/* TEXTO */
+.question{
+    font-size:18px;
+    margin:20px 0;
+}
+
+/* SCORE */
+.stats{
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+}
+
+/* PANTALLAS */
+.screen{display:none;}
+.active{display:block;}
+
+/* VICTORIA */
+.win{
+    text-align:center;
+    font-size:22px;
+    animation:fade 1s infinite alternate;
+}
+@keyframes fade{
+    from{opacity:1}
+    to{opacity:0.5}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- INICIO -->
+<div id="start" class="screen active">
+<div class="header">🥗 NutriGame</div>
+<div class="content">
+    <div class="card">
+        <h2>Bienvenido</h2>
+        <p>Responde correctamente y aprende nutrición</p>
+        <button onclick="startGame()">Iniciar</button>
+    </div>
+</div>
+</div>
+
+<!-- JUEGO -->
+<div id="game" class="screen">
+<div class="header">Nivel 1</div>
+<div class="content">
+
+<div class="progress-container">
+<div id="progress" class="progress"></div>
+</div>
+
+<div class="card">
+<p class="question" id="question"></p>
+
+<button onclick="answer(true)">✔ Verdadero</button>
+<button onclick="answer(false)">❌ Falso</button>
+
+<div class="stats">
+<span>⭐ <span id="score">0</span></span>
+<span>❤️ <span id="life">3</span></span>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- FINAL -->
+<div id="win" class="screen">
+<div class="header">Resultado</div>
+<div class="content">
+<div class="card">
+<p class="win">🎉 ¡Felicidades!</p>
+<p id="finalScore"></p>
+<button onclick="location.reload()">Volver a jugar</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+let score=0;
+let life=3;
+let current=0;
+
+const questions=[
+{q:"Las frutas tienen vitaminas",a:true},
+{q:"El refresco es saludable",a:false},
+{q:"La fibra ayuda a la digestión",a:true},
+{q:"Las proteínas forman tejidos",a:true},
+{q:"El agua no es importante",a:false}
+];
+
+function startGame(){
+document.getElementById("start").classList.remove("active");
+document.getElementById("game").classList.add("active");
+loadQ();
+}
+
+function loadQ(){
+if(current>=questions.length){
+winGame();
+return;
+}
+document.getElementById("question").innerText=questions[current].q;
+updateProgress();
+}
+
+function answer(ans){
+if(ans===questions[current].a){
+score+=10;
+}else{
+life--;
+}
+
+document.getElementById("score").innerText=score;
+document.getElementById("life").innerText=life;
+
+if(life<=0){
+alert("Game Over");
+location.reload();
+return;
+}
+
+current++;
+loadQ();
+}
+
+function updateProgress(){
+let percent=(current/questions.length)*100;
+document.getElementById("progress").style.width=percent+"%";
+}
+
+function winGame(){
+document.getElementById("game").classList.remove("active");
+document.getElementById("win").classList.add("active");
+document.getElementById("finalScore").innerText="Puntos: "+score;
+}
+</script>
+
+</body>
+</html>
